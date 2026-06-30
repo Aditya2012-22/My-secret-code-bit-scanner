@@ -1,18 +1,22 @@
-print("=== My Secret Code Bit Scanner ===")
+print("====================================")
+print("     MY SECRET CODE BIT SCANNER")
+print("====================================")
 
+# Input
 secret_code = int(input("Enter Secret Code: "))
 access_key = int(input("Enter Access Key: "))
 
-if secret_code ^ access_key == 0:
-    print("\nCodes Match!")
-else:
-    print("\nCodes Do Not Match!")
+print("\nBitwise Operations")
+print("AND :", secret_code & access_key)
+print("OR  :", secret_code | access_key)
+print("XOR :", secret_code ^ access_key)
 
-count = 0
-n = secret_code
+print("\nFlip Secret Code")
+print("Flipped Value:", ~secret_code)
 
-while n > 0:
-    count += n & 1
-    n = n >> 1
+print("\nShift Operations")
+print("Left Shift (1):", secret_code << 1)
+print("Right Shift (1):", secret_code >> 1)
 
-print("\nNumber of Set Bits in Secret Code:", count)
+count = secret_code.bit_count()
+print("\nNumber of Set Bits:", count)
